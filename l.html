@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>King Tiger Logo Template</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo-container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .logo-main {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .logo-text {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff6b35, #f7931e, #ffcc02, #ff6b35);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 4px 8px rgba(255, 107, 53, 0.3);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: gradientShift 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        .logo-text::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e, #ffcc02, #ff6b35);
+            background-size: 300% 300%;
+            z-index: -1;
+            filter: blur(20px);
+            opacity: 0.3;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+
+        .king-text {
+            display: block;
+            font-size: 2.5rem;
+            margin-bottom: -10px;
+        }
+
+        .tiger-text {
+            display: block;
+            font-size: 3.5rem;
+            font-weight: 800;
+        }
+
+        .logo-crown {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 40px;
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700);
+            clip-path: polygon(50% 0%, 60% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 40% 35%);
+            animation: crownGlow 2s ease-in-out infinite alternate;
+            filter: drop-shadow(0 4px 8px rgba(255, 215, 0, 0.4));
+        }
+
+        .logo-stripes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 107, 53, 0.1) 10px,
+                rgba(255, 107, 53, 0.1) 20px
+            );
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .logo-subtitle {
+            color: #cccccc;
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 20px;
+            opacity: 0.8;
+        }
+
+        .logo-variations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .variation-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .variation-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 107, 53, 0.3);
+        }
+
+        .variation-title {
+            color: #ff6b35;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .variation-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .variation-mono {
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .variation-minimal {
+            color: #ff6b35;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .variation-bold {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .variation-elegant {
+            color: #ffd700;
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        @keyframes crownGlow {
+            0% {
+                filter: drop-shadow(0 4px 8px rgba(255, 215, 0, 0.4));
+            }
+            100% {
+                filter: drop-shadow(0 6px 12px rgba(255, 215, 0, 0.8));
+            }
+        }
+
+        .interactive-controls {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.5);
+        }
+
+        .control-btn:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .logo-text {
+                font-size: 2.5rem;
+            }
+            
+            .king-text {
+                font-size: 1.8rem;
+            }
+            
+            .tiger-text {
+                font-size: 2.2rem;
+            }
+            
+            .logo-container {
+                padding: 20px;
+            }
+            
+            .logo-crown {
+                width: 40px;
+                height: 25px;
+                top: -20px;
+            }
+        }
+
+        .color-scheme-demo {
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .color-palette {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .color-swatch {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .color-swatch:hover {
+            transform: scale(1.1);
+        }
+
+        .swatch-1 { background: #ff6b35; }
+        .swatch-2 { background: #f7931e; }
+        .swatch-3 { background: #ffcc02; }
+        .swatch-4 { background: #ffd700; }
+        .swatch-5 { background: #ffffff; }
+    </style>
+</head>
+<body>
+    <div class="logo-container">
+        <div class="logo-main">
+            <div class="logo-crown"></div>
+            <div class="logo-stripes"></div>
+            <div class="logo-text" id="mainLogo">
+                <span class="king-text">KING</span>
+                <span class="tiger-text">TIGER</span>
+            </div>
+        </div>
+        
+        <div class="logo-subtitle">POWER • STRENGTH • EXCELLENCE</div>
+
+        <div class="interactive-controls">
+            <button class="control-btn" onclick="changeColorScheme()">Change Colors</button>
+            <button class="control-btn" onclick="toggleAnimation()">Toggle Animation</button>
+            <button class="control-btn" onclick="downloadLogo()">Download Code</button>
+        </div>
+
+        <div class="color-scheme-demo">
+            <h3 style="color: #cccccc; text-align: center; margin-bottom: 15px;">Color Palette</h3>
+            <div class="color-palette">
+                <div class="color-swatch swatch-1" onclick="applyColor('#ff6b35')" title="Tiger Orange"></div>
+                <div class="color-swatch swatch-2" onclick="applyColor('#f7931e')" title="Amber"></div>
+                <div class="color-swatch swatch-3" onclick="applyColor('#ffcc02')" title="Golden Yellow"></div>
+                <div class="color-swatch swatch-4" onclick="applyColor('#ffd700')" title="Royal Gold"></div>
+                <div class="color-swatch swatch-5" onclick="applyColor('#ffffff')" title="Pure White"></div>
+            </div>
+        </div>
+
+        <div class="logo-variations">
+            <div class="variation-card">
+                <div class="variation-title">Monochrome</div>
+                <div class="variation-logo variation-mono">KING TIGER</div>
+                <p style="color: #999; font-size: 0.8rem;">Clean, professional look for business documents</p>
+            </div>
+            
+            <div class="variation-card">
+                <div class="variation-title">Minimal</div>
+                <div class="variation-logo variation-minimal">king tiger</div>
+                <p style="color: #999; font-size: 0.8rem;">Modern, sleek design for digital applications</p>
+            </div>
+            
+            <div class="variation-card">
+                <div class="variation-title">Bold</div>
+                <div class="variation-logo variation-bold">KING TIGER</div>
+                <p style="color: #999; font-size: 0.8rem;">High impact design for marketing materials</p>
+            </div>
+            
+            <div class="variation-card">
+                <div class="variation-title">Elegant</div>
+                <div class="variation-logo variation-elegant">King Tiger</div>
+                <p style="color: #999; font-size: 0.8rem;">Sophisticated style for luxury branding</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let animationEnabled = true;
+        let currentColorIndex = 0;
+        
+        const colorSchemes = [
+            ['#ff6b35', '#f7931e', '#ffcc02'],
+            ['#e74c3c', '#c0392b', '#a93226'],
+            ['#3498db', '#2980b9', '#1f4e79'],
+            ['#2ecc71', '#27ae60', '#1e8449'],
+            ['#9b59b6', '#8e44ad', '#7d3c98'],
+            ['#f39c12', '#e67e22', '#d35400']
+        ];
+
+        function changeColorScheme() {
+            currentColorIndex = (currentColorIndex + 1) % colorSchemes.length;
+            const colors = colorSchemes[currentColorIndex];
+            
+            const mainLogo = document.getElementById('mainLogo');
+            mainLogo.style.background = `linear-gradient(45deg, ${colors[0]}, ${colors[1]}, ${colors[2]}, ${colors[0]})`;
+            mainLogo.style.backgroundSize = '300% 300%';
+            mainLogo.style.webkitBackgroundClip = 'text';
+            mainLogo.style.webkitTextFillColor = 'transparent';
+            mainLogo.style.backgroundClip = 'text';
+            
+            // Update control buttons
+            const buttons = document.querySelectorAll('.control-btn');
+            buttons.forEach(btn => {
+                btn.style.background = `linear-gradient(45deg, ${colors[0]}, ${colors[1]})`;
+            });
+        }
+
+        function toggleAnimation() {
+            const mainLogo = document.getElementById('mainLogo');
+            const crown = document.querySelector('.logo-crown');
+            
+            if (animationEnabled) {
+                mainLogo.style.animation = 'none';
+                crown.style.animation = 'none';
+                animationEnabled = false;
+            } else {
+                mainLogo.style.animation = 'gradientShift 3s ease-in-out infinite';
+                crown.style.animation = 'crownGlow 2s ease-in-out infinite alternate';
+                animationEnabled = true;
+            }
+        }
+
+        function applyColor(color) {
+            const mainLogo = document.getElementById('mainLogo');
+            mainLogo.style.background = color;
+            mainLogo.style.webkitBackgroundClip = 'text';
+            mainLogo.style.webkitTextFillColor = 'transparent';
+            mainLogo.style.backgroundClip = 'text';
+        }
+
+        function downloadLogo() {
+            const logoHTML = `
+            <!-- King Tiger Logo HTML Template -->
+            <div class="king-tiger-logo">
+                <div class="logo-crown"></div>
+                <div class="logo-text">
+                    <span class="king-text">KING</span>
+                    <span class="tiger-text">TIGER</span>
+                </div>
+            </div>
+            
+            <style>
+            .king-tiger-logo {
+                position: relative;
+                display: inline-block;
+                text-align: center;
+            }
+            
+            .logo-text {
+                font-family: Arial, sans-serif;
+                font-weight: 900;
+                background: linear-gradient(45deg, #ff6b35, #f7931e, #ffcc02);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+            }
+            
+            .king-text {
+                display: block;
+                font-size: 2.5rem;
+            }
+            
+            .tiger-text {
+                display: block;
+                font-size: 3.5rem;
+            }
+            
+            .logo-crown {
+                position: absolute;
+                top: -30px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 60px;
+                height: 40px;
+                background: linear-gradient(45deg, #ffd700, #ffed4e);
+                clip-path: polygon(50% 0%, 60% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 40% 35%);
+            }
+            </style>`;
+            
+            const blob = new Blob([logoHTML], { type: 'text/html' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'king-tiger-logo.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+
+        // Auto-cycle colors every 5 seconds
+        setInterval(() => {
+            if (Math.random() > 0.7) { // 30% chance every 5 seconds
+                changeColorScheme();
+            }
+        }, 5000);
+
+        // Add hover effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const logoMain = document.querySelector('.logo-main');
+            
+            logoMain.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            
+            logoMain.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
+
